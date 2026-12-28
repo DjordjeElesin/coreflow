@@ -48,7 +48,7 @@ export const SearchAndFilterShell = ({
         gap: 2,
         padding: 2,
         backgroundColor: "background.paper",
-        borderRadius: 2,
+        borderRadius: 1,
         overflow: "hidden",
         ...containerSx,
       }}

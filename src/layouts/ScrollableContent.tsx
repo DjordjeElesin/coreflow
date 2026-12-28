@@ -19,7 +19,8 @@ export const ScrollableContent = ({
         overflowY: "auto",
         height,
         width,
-        padding: 2,
+        px: 3,
+        pb: 3,
         position: "relative",
       }}
     >

@@ -1,6 +1,6 @@
-import { Box } from "@mui/material";
+import { Stack } from "@mui/material";
 import { NavItem, type TNavItem } from "./NavItem";
-import { CoreflowLogo } from "../CoreflowLogo";
+import { Logo } from "../Logo";
 import { UserAvatar } from "../UserAvatar";
 import { useAppSelector } from "@/store/store";
 import { Logout } from "./Logout";
@@ -51,50 +51,38 @@ export const Sidebar = () => {
   if (!user) return null;
 
   return (
-    <Box
+    <Stack
+      component="nav"
       sx={{
-        backgroundColor: "background.sidebar",
         position: "fixed",
         left: 0,
         top: 0,
         bottom: 0,
         width: "200px",
+        backgroundColor: "sidebar.background",
         borderRight: "1px solid",
         borderColor: "divider",
-        display: "flex",
-        alignItems: "start",
-        flexDirection: "column",
-        p: 2,
+        p: 1,
       }}
     >
-      <CoreflowLogo size={30} showTitle titlePosition="right" justify="start" />
-      <Box
-        mt={4}
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 0.5,
-          width: "100%",
-        }}
-      >
+      <Stack px={1} py={3} alignItems="start">
+        <Logo />
+      </Stack>
+      <Stack gap={0.5}>
         {links.map((item) => (
           <NavItem key={item.path} item={item} />
         ))}
-      </Box>
-      <Box
+      </Stack>
+      <Stack
+        direction="row"
+        alignItems="center"
         mt="auto"
-        mb={2}
-        sx={{
-          display: "flex",
-          alignItems: "start",
-          flexDirection: "column",
-          gap: 2,
-          width: "100%",
-        }}
+        borderTop="1px solid"
+        borderColor="divider"
       >
-        <UserAvatar user={user} />
+        <UserAvatar user={user} size={28} sx={{ minWidth: 0 }} showName />
         <Logout />
-      </Box>
-    </Box>
+      </Stack>
+    </Stack>
   );
 };

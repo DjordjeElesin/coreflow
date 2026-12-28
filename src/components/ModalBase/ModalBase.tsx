@@ -53,8 +53,8 @@ export const ModalBase = ({
     fullWidth={fullWidth}
     sx={{
       "& .MuiDialog-paper": {
-        backgroundColor: "background.content",
-        borderRadius: 2,
+        backgroundColor: "background.paper",
+        borderRadius: 1,
       },
     }}
   >

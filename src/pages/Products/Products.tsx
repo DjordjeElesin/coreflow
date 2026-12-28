@@ -1,4 +1,4 @@
-import { Stack } from "@mui/material";
+import { PagePanel } from "@/styles";
 import { ProductsTable } from "./ProductsTable/ProductsTable";
 import { ProductsFilters, useProductsFilters } from "./ProductsFilters";
 
@@ -6,13 +6,13 @@ export const Products = () => {
   const { filters, onFiltersChange, onResetFilters } = useProductsFilters();
 
   return (
-    <Stack gap={3} flex={1} minHeight={0}>
+    <PagePanel>
       <ProductsFilters
         filters={filters}
         onFiltersChange={onFiltersChange}
         onResetFilters={onResetFilters}
       />
       <ProductsTable filters={filters} onFiltersChange={onFiltersChange} />
-    </Stack>
+    </PagePanel>
   );
 };

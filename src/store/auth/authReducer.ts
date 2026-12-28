@@ -1,4 +1,4 @@
-import type { TUser } from "@/types/types";
+import type { TUser } from "@/types";
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 type TAuthState = {

@@ -4,7 +4,7 @@ export const getStockLevelColor = (stock: number) => {
   if (stock > 50) return "success";
   if (stock > 0 && stock <= 20) return "warning";
   if (stock === 0) return "error";
-  return "info";
+  return "default";
 };
 
 export const stockNumberCellRenderer = (value: string) => {

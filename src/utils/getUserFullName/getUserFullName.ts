@@ -1,4 +1,4 @@
-import type { TUser } from "@/types/types";
+import type { TUser } from "@/types/";
 import { startCase } from "lodash";
 
 export const getUserFullName = (user: TUser) => {

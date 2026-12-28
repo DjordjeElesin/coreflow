@@ -14,31 +14,33 @@ export const NavItem = ({ item }: { item: TNavItem }) => {
   const location = useLocation();
   const userRole = useAppSelector((state) => state.auth.user?.role);
 
-  const isActive = location.pathname === item.path;
+  const isActive = location.pathname.startsWith(item.path);
   const shouldRender =
     item.roles && userRole ? item.roles.includes(userRole) : true;
 
   if (!shouldRender) return null;
 
   return (
-    <Link to={item.path} style={{ textDecoration: "none", width: "100%" }}>
+    <Link to={item.path} aria-current={isActive ? "page" : undefined}>
       <Box
         sx={{
           display: "flex",
           alignItems: "center",
-          width: "100%",
-          borderRadius: 2,
-          padding: 1,
-          backgroundColor: isActive ? "primary.main" : "transparent",
-          fontWeight: isActive ? 600 : 400,
-          ":hover": {
-            backgroundColor: isActive ? "primary.main" : "action.hover",
+          gap: 1.5,
+          px: 1.5,
+          py: 0.5,
+          borderRadius: 1,
+          backgroundColor: isActive ? "sidebar.active" : "transparent",
+          fontSize: "0.9375rem",
+          fontWeight: isActive ? 600 : 500,
+          color: isActive ? "sidebar.activeText" : "sidebar.text",
+          "&:hover": {
+            backgroundColor: isActive ? "sidebar.active" : "sidebar.hover",
           },
-          color: isActive ? "primary.contrastText" : "text.secondary",
-          cursor: "pointer",
+          "& svg": { fontSize: 20 },
         }}
       >
-        {item.icon && <Box mr={1}>{item.icon}</Box>}
+        {item.icon}
         {item.name}
       </Box>
     </Link>

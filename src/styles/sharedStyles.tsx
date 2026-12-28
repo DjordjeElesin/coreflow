@@ -1,16 +1,22 @@
 import { Box, styled } from "@mui/material";
 
+export const PagePanel = styled(Box)(({ theme }) => ({
+  display: "flex",
+  flexDirection: "column",
+  flex: 1,
+  minHeight: 0,
+  overflow: "hidden",
+  backgroundColor: theme.vars.palette.background.paper,
+  border: `1px solid ${theme.vars.palette.divider}`,
+  borderRadius: theme.shape.borderRadius,
+}));
+
 export const FilterContainer = styled(Box)(({ theme }) => ({
   display: "flex",
   flexDirection: "column",
   gap: theme.spacing(2),
   padding: theme.spacing(2),
-  backgroundColor: theme.palette.background.paper,
-  border: `1px solid ${theme.palette.divider}`,
-  borderRadius: Number(theme.shape.borderRadius) * 2,
-  "& .MuiOutlinedInput-root": {
-    backgroundColor: theme.palette.background.default,
-  },
+  borderBottom: `1px solid ${theme.vars.palette.divider}`,
 }));
 
 export const FilterRow = styled(Box)(({ theme }) => ({

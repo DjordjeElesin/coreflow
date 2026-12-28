@@ -1,11 +1,11 @@
-import { Box } from "@mui/material";
-import { Outlet } from "react-router-dom";
+import { Box, Stack, Typography } from "@mui/material";
+import { Outlet, useLocation } from "react-router-dom";
 import { Sidebar } from "@/components/Sidebar";
 import { ScrollableContent } from "./ScrollableContent";
-import { TopHeaderBar } from "@/components/TopHeaderBar";
-import { Footer } from "@/components/Footer";
+import { getTitle } from "@/hooks/useTitle";
 
 export const MainLayout = () => {
+  const location = useLocation();
   return (
     <Box
       sx={{
@@ -15,9 +15,16 @@ export const MainLayout = () => {
     >
       <Sidebar />
       <ScrollableContent>
-        <TopHeaderBar />
+        <Stack
+          component="header"
+          alignItems="center"
+          justifyContent="space-between"
+          flexShrink={0}
+          height={64}
+        >
+          <Typography variant="h4">{getTitle(location.pathname)}</Typography>
+        </Stack>
         <Outlet />
-        <Footer width="calc(100%-200px)" />
       </ScrollableContent>
     </Box>
   );

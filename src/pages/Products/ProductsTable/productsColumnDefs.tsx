@@ -11,6 +11,7 @@ export const productsColumnDefs: TColumn<TProduct>[] = [
   {
     id: "thumbnail",
     label: "",
+    width: 52,
     cellRenderer: thumbnailCellRenderer,
   },
   {
@@ -20,27 +21,27 @@ export const productsColumnDefs: TColumn<TProduct>[] = [
   },
   {
     id: "brand",
-    label: "BRAND",
+    label: "Brand",
     cellRenderer: defaultCellRenderer,
   },
   {
     id: "category.name",
-    label: "CATEGORY",
+    label: "Category",
     cellRenderer: chipCellRenderer,
   },
   {
     id: "price",
-    label: "PRICE",
+    label: "Price",
     cellRenderer: priceCellRenderer,
   },
   {
     id: "rating",
-    label: "RATING",
+    label: "Rating",
     cellRenderer: ratingCellRenderer,
   },
   {
     id: "stock",
-    label: "STOCK",
+    label: "Stock",
     cellRenderer: stockNumberCellRenderer,
   },
 ];

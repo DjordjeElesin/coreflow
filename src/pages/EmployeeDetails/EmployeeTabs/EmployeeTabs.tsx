@@ -2,7 +2,6 @@ import PersonIcon from "@mui/icons-material/Person";
 import { Box, Paper, Tab, Tabs } from "@mui/material";
 import type { TEmployeeTab } from "../useEmployeeDetails";
 import { EmployeeDetailsTab } from "./EmployeeDetailsTab";
-import { INDIGO, SLATE } from "@/styles/colors";
 import { useGetEmployeeByIdQuery } from "@/api/endpoints/employees";
 import { useParams } from "react-router-dom";
 
@@ -33,11 +32,12 @@ export const EmployeeTabs = ({
         value={activeTab}
         onChange={onTabChange}
         sx={{
-          borderBottom: `1px solid ${SLATE[700]}`,
+          borderBottom: "1px solid",
+          borderColor: "divider",
           px: 2,
           "& .MuiTab-root": { color: "text.secondary" },
-          "& .Mui-selected": { color: INDIGO[400] },
-          "& .MuiTabs-indicator": { backgroundColor: INDIGO[400] },
+          "& .Mui-selected": { color: "primary.main" },
+          "& .MuiTabs-indicator": { backgroundColor: "primary.main" },
         }}
       >
         <Tab value="tasks" iconPosition="start" label="Tasks" />

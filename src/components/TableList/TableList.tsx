@@ -1,6 +1,5 @@
 import {
   Box,
-  Paper,
   Table,
   TableBody,
   TableCell,
@@ -50,7 +49,7 @@ export const TableList = <T extends { id: string | number }>({
     count && page != null && typeof onPageChange === "function";
 
   return (
-    <Paper
+    <Box
       sx={{
         display: "flex",
         flexDirection: "column",
@@ -72,11 +71,8 @@ export const TableList = <T extends { id: string | number }>({
         <Table aria-label="table" stickyHeader>
           <TableHead>
             <TableRow>
-              {columns.map(({ id, label }) => (
-                <TableCell
-                  key={id}
-                  sx={{ backgroundColor: "background.paper" }}
-                >
+              {columns.map(({ id, label, width }) => (
+                <TableCell key={id} width={width}>
                   {label}
                 </TableCell>
               ))}
@@ -91,6 +87,7 @@ export const TableList = <T extends { id: string | number }>({
                   key={row.id}
                   onClick={() => onRowClicked?.(row)}
                   hover
+                  sx={{ cursor: onRowClicked ? "pointer" : "default" }}
                 >
                   {columns.map((col) => {
                     const value = col.valueGetter
@@ -124,6 +121,6 @@ export const TableList = <T extends { id: string | number }>({
           sx={{ flexShrink: 0 }}
         />
       ) : null}
-    </Paper>
+    </Box>
   );
 };

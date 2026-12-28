@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Box, Typography } from "@mui/material";
 import { Checkbox } from "@/components/Checkbox";
 import type { TTask } from "@/types/types";
-import { SLATE } from "@/styles/colors";
 
 type TEmployeeTasksTabProps = {
   tasks: TTask[];
@@ -29,8 +28,9 @@ const TaskRow = ({ task }: TTaskRowProps) => {
         py: 1.25,
         px: 1,
         borderRadius: 1,
-        backgroundColor: completed ? `${SLATE[700]}40` : "transparent",
-        borderBottom: `1px solid ${SLATE[700]}`,
+        backgroundColor: completed ? "action.hover" : "transparent",
+        borderBottom: "1px solid",
+        borderColor: "divider",
         "&:last-of-type": { borderBottom: "none" },
       }}
     >

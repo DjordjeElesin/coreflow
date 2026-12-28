@@ -49,7 +49,7 @@ const routes = [
           {
             path: "employees/:id",
             element: (
-              <ProtectedRoute roles={["admin"]}>
+              <ProtectedRoute roles={[ROLES.ADMIN]}>
                 <EmployeeDetails />
               </ProtectedRoute>
             ),
