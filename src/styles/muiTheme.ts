@@ -128,6 +128,14 @@ export const theme = createTheme({
   },
 
   components: {
+    MuiCssBaseline: {
+      styleOverrides: (theme) => ({
+        "*": {
+          scrollbarWidth: "thin",
+          scrollbarColor: `${theme.vars.palette.primary.dark} transparent`,
+        },
+      }),
+    },
     MuiPaper: {
       styleOverrides: {
         root: ({ theme }) => ({
