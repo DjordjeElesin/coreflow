@@ -5,5 +5,5 @@ export const priceCellRenderer = (value: string) => {
     style: "currency",
     currency: "EUR",
   }).format(Number(value));
-  return <Typography variant="h6">{price}</Typography>;
+  return <Typography variant="subtitle1">{price}</Typography>;
 };

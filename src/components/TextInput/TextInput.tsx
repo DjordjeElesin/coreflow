@@ -1,4 +1,5 @@
-import { InputAdornment, TextField, type SxProps } from "@mui/material";
+import { InputAdornment, Stack, TextField, type SxProps } from "@mui/material";
+import { FieldLabel } from "../FieldLabel";
 
 type TextInputProps = {
   value: string;
@@ -7,6 +8,7 @@ type TextInputProps = {
   type?: string;
   placeholder?: string;
   variant?: "outlined" | "filled" | "standard";
+  size?: "small" | "medium";
   required?: boolean;
   width?: string;
   startIcon?: React.ReactNode;
@@ -24,6 +26,7 @@ export const TextInput = ({
   required,
   width = "100%",
   variant = "outlined",
+  size = "medium",
   startIcon,
   endIcon,
   isError = false,
@@ -37,22 +40,25 @@ export const TextInput = ({
   );
 
   return (
-    <TextField
-      label={label}
-      value={value}
-      placeholder={placeholder}
-      type={type}
-      onChange={(e) => onChange(e.target.value)}
-      required={required}
-      variant={variant}
-      sx={{ width, ...sx }}
-      error={isError}
-      slotProps={{
-        input: {
-          ...(startIcon && { startAdornment: renderStartIcon() }),
-          ...(endIcon && { endAdornment: renderEndIcon() }),
-        },
-      }}
-    />
+    <Stack width={width}>
+      {label && <FieldLabel label={label} />}
+      <TextField
+        value={value}
+        placeholder={placeholder}
+        type={type}
+        onChange={(e) => onChange(e.target.value)}
+        required={required}
+        variant={variant}
+        size={size}
+        sx={{ width, ...sx }}
+        error={isError}
+        slotProps={{
+          input: {
+            ...(startIcon && { startAdornment: renderStartIcon() }),
+            ...(endIcon && { endAdornment: renderEndIcon() }),
+          },
+        }}
+      />
+    </Stack>
   );
 };

@@ -2,23 +2,27 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import debounce from "lodash/debounce";
 import { Search } from "@mui/icons-material";
 import { TextInput } from "../TextInput";
-import type { SxProps } from "@mui/material";
+import { type SxProps } from "@mui/material";
 
 type TSearchBarProp = {
   defaultQuery?: string;
   value?: string;
-  onSearch: (value: string) => void;
   placeholder?: string;
   width?: string;
+  label?: string;
+  size?: "small" | "medium";
+  onSearch: (value: string) => void;
   sx?: SxProps;
 };
 
 export const SearchBar = ({
   defaultQuery = "",
   value,
-  onSearch,
   placeholder = "Search...",
   width = "100%",
+  label,
+  size,
+  onSearch,
   sx,
 }: TSearchBarProp) => {
   const [query, setQuery] = useState(value ?? defaultQuery);
@@ -54,7 +58,8 @@ export const SearchBar = ({
   return (
     <TextInput
       data-testid="search-bar"
-      label="Search"
+      label={label}
+      size={size}
       variant="outlined"
       placeholder={placeholder}
       value={query}

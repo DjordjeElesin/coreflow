@@ -7,7 +7,7 @@ import { Box, Chip, Paper, Typography } from "@mui/material";
 import { UserAvatar } from "@/components/UserAvatar";
 import { SLATE } from "@/styles/colors";
 import { getUserFullName } from "@/utils/getUserFullName";
-import { useGetEmployeeByIdQuery } from "@/api/endpoints/employeesEndpoints";
+import { useGetEmployeeByIdQuery } from "@/api/endpoints/employees";
 import { useParams } from "react-router-dom";
 
 const InfoRow = ({

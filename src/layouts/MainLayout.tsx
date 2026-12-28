@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 import { Outlet } from "react-router-dom";
-import { NavSidebar } from "@/components/NavSidebar";
+import { Sidebar } from "@/components/Sidebar";
 import { ScrollableContent } from "./ScrollableContent";
 import { TopHeaderBar } from "@/components/TopHeaderBar";
 import { Footer } from "@/components/Footer";
@@ -13,7 +13,7 @@ export const MainLayout = () => {
         paddingLeft: "200px",
       }}
     >
-      <NavSidebar />
+      <Sidebar />
       <ScrollableContent>
         <TopHeaderBar />
         <Outlet />
