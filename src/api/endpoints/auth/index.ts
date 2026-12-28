@@ -1,1 +1,5 @@
-export { useGetMeQuery, useLoginMutation } from "./authEndpoints";
+export {
+  useGetMeQuery,
+  useLoginMutation,
+  useLogoutMutation,
+} from "./authEndpoints";

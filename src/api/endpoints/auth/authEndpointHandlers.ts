@@ -11,18 +11,37 @@ import type { TUser } from "@/types";
 
 export const onLoginStarted = async ({
   dispatch,
+  queryFulfilled,
 }: {
   dispatch: AppDispatch;
   queryFulfilled: Promise<{ data: TLoginResponse }>;
 }) => {
   try {
     dispatch(setFetchingUser(true));
+    await queryFulfilled;
     await dispatch(
       userApi.endpoints.getMe.initiate(undefined, { forceRefetch: true }),
     ).unwrap();
-    dispatch(setFetchingUser(false));
   } catch (error) {
     handleErrors(error);
+  } finally {
+    dispatch(setFetchingUser(false));
+  }
+};
+
+export const onLogoutStarted = async ({
+  dispatch,
+  queryFulfilled,
+}: {
+  dispatch: AppDispatch;
+  queryFulfilled: Promise<unknown>;
+}) => {
+  try {
+    await queryFulfilled;
+  } catch (error) {
+    handleErrors(error);
+  } finally {
+    dispatch(logout());
   }
 };
 

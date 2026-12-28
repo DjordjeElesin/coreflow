@@ -1,19 +1,12 @@
-import { useNavigate } from "react-router-dom";
-
 import { IconButton } from "@mui/material";
 import LogoutIcon from "@mui/icons-material/Logout";
 
-import { useAppDispatch } from "@/store/store";
-import { logout } from "@/store/auth/authReducer";
+import { useLogoutMutation } from "@/api/endpoints/auth";
 
 export const Logout = () => {
-  const dispatch = useAppDispatch();
-  const navigate = useNavigate();
+  const [logout] = useLogoutMutation();
 
-  const onLogout = () => {
-    dispatch(logout());
-    navigate("/login");
-  };
+  const onLogout = () => logout();
 
   return (
     <IconButton
