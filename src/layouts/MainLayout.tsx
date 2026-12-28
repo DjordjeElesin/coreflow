@@ -17,10 +17,10 @@ export const MainLayout = () => {
       <ScrollableContent>
         <Stack
           component="header"
-          alignItems="center"
+          alignItems="start"
           justifyContent="space-between"
           flexShrink={0}
-          height={64}
+          py={2}
         >
           <Typography variant="h4">{getTitle(location.pathname)}</Typography>
         </Stack>
