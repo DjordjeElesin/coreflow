@@ -1,10 +1,10 @@
 import { Box, Typography } from "@mui/material";
-import { SLATE } from "@/styles/colors";
-import type { TUser } from "@/types/types";
+import type { TEmployee } from "@/types";
 import { format } from "date-fns";
+import capitalize from "lodash/capitalize";
 
 type TEmployeeDetailsTabProps = {
-  employee: TUser;
+  employee: TEmployee;
 };
 
 const InfoField = ({ label, value }: { label: string; value: string }) => (
@@ -15,7 +15,8 @@ const InfoField = ({ label, value }: { label: string; value: string }) => (
       alignItems: "center",
       gap: 4,
       py: 1,
-      borderBottom: `1px solid ${SLATE[700]}`,
+      borderBottom: "1px solid",
+      borderColor: "divider",
       "&:last-of-type": { borderBottom: "none" },
     }}
   >
@@ -33,19 +34,18 @@ const InfoField = ({ label, value }: { label: string; value: string }) => (
 );
 
 export const EmployeeDetailsTab = ({ employee }: TEmployeeDetailsTabProps) => {
-  const { age, gender, birthDate, company, university } = employee;
+  const { gender, birthDate, position, education } = employee;
 
   return (
     <Box sx={{ display: "flex", gap: 4 }}>
       <Box sx={{ flex: 1 }}>
-        <InfoField label="Job Title" value={company.title} />
-        <InfoField label="Age" value={`${age} years old`} />
+        <InfoField label="Job Title" value={position.name} />
+        <InfoField label="Gender" value={capitalize(gender ?? "-")} />
         <InfoField
-          label="Gender"
-          value={gender.charAt(0).toUpperCase() + gender.slice(1)}
+          label="Birthday"
+          value={birthDate ? format(birthDate, "PP") : "-"}
         />
-        <InfoField label="Birthday" value={format(birthDate, "PP")} />
-        <InfoField label="Education" value={university} />
+        <InfoField label="Education" value={education ?? "-"} />
       </Box>
     </Box>
   );

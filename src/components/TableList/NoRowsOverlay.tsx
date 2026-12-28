@@ -13,8 +13,8 @@ export const NoRowsOverlay = ({ colSpan }: { colSpan: number }) => {
             flex: "auto",
           }}
         >
-          <SearchOffIcon sx={{ color: "#888" }} />
-          <Typography variant="subtitle2" color="#888">
+          <SearchOffIcon color="disabled" />
+          <Typography variant="subtitle2" color="text.secondary">
             No results found.
           </Typography>
         </Box>

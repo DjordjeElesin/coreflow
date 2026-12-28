@@ -8,8 +8,9 @@ import { PublicRoute } from "./PublicRoute";
 import { MainLayout } from "@/layouts/MainLayout";
 import { Employees } from "@/pages/Employees";
 import { EmployeeDetails } from "@/pages/EmployeeDetails";
-import { Inventory } from "@/pages/Inventory";
+import { Inventory } from "@/pages/Products";
 import { ProductDetails } from "@/pages/ProductDetails";
+import { ROLES } from "@/constants";
 
 const routes = [
   {
@@ -40,7 +41,7 @@ const routes = [
           {
             path: "employees",
             element: (
-              <ProtectedRoute roles={["admin"]}>
+              <ProtectedRoute roles={[ROLES.ADMIN]}>
                 <Employees />
               </ProtectedRoute>
             ),
@@ -48,26 +49,26 @@ const routes = [
           {
             path: "employees/:id",
             element: (
-              <ProtectedRoute roles={["admin"]}>
+              <ProtectedRoute roles={[ROLES.ADMIN]}>
                 <EmployeeDetails />
               </ProtectedRoute>
             ),
           },
           {
-            path: "inventory",
+            path: "products",
             element: <Inventory />,
           },
           {
-            path: "inventory/:id",
+            path: "products/:id",
             element: <ProductDetails />,
           },
           {
-            path: "procurement",
-            element: <div>Procurement</div>,
+            path: "orders",
+            element: <div>Orders</div>,
           },
           {
-            path: "procurement/:id",
-            element: <div>Procurement Details</div>,
+            path: "orders/:id",
+            element: <div>Order Details</div>,
           },
           {
             path: "customers",

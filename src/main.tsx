@@ -10,8 +10,8 @@ import { ToastContainer } from "react-toastify";
 
 createRoot(document.getElementById("root")!).render(
   <Provider store={store}>
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
+    <ThemeProvider theme={theme} defaultMode="dark">
+      <CssBaseline enableColorScheme />
       <RouterProvider router={router} />
       <ToastContainer autoClose={3000} pauseOnFocusLoss pauseOnHover />
     </ThemeProvider>

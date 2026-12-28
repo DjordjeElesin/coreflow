@@ -42,7 +42,7 @@ export const ProductIdentification = ({
               height={50}
               fontSize={11}
               background="transparent"
-              lineColor="#ffffff"
+              lineColor="currentColor"
             />
           </Box>
         )}

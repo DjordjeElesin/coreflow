@@ -1,1 +1,1 @@
-export { DropdownSelect, type TSelectOption } from "./DropdownSelect";
+export { DropdownSelect } from "./DropdownSelect";

@@ -1,41 +1,33 @@
-import { Loading } from "@/components/Loading";
+import { useGetEmployeesQuery } from "@/api/endpoints/employees";
 import { TableList } from "@/components/TableList";
-import type { TColumn } from "@/components/TableList/TableList";
-import type { TUser } from "@/types/types";
-import type { MouseEvent } from "react";
+import { useNavigate } from "react-router-dom";
+import type { TEmployeesFilters } from "./EmployeesFilters/useEmployeesFilters";
+import { employeesColumnDefs } from "./employeesColumnDefs";
 
 type TEmployeesTableProps = {
-  isLoading: boolean;
-  columns: TColumn<TUser>[];
-  data: TUser[];
-  count?: number;
-  page: number;
-  onRowClicked?: (row: TUser) => void;
-  onPageChange: (
-    event: MouseEvent<HTMLButtonElement> | null,
-    newPage: number,
+  filters: TEmployeesFilters;
+  onFiltersChange: <K extends keyof TEmployeesFilters>(
+    field: K,
+    value: TEmployeesFilters[K],
   ) => void;
 };
 
 export const EmployeesTable = ({
-  isLoading,
-  columns,
-  data,
-  count,
-  page,
-  onRowClicked,
-  onPageChange,
+  filters,
+  onFiltersChange,
 }: TEmployeesTableProps) => {
-  if (isLoading) return <Loading />;
+  const navigate = useNavigate();
+  const { data, isLoading } = useGetEmployeesQuery(filters);
 
   return (
     <TableList
-      columns={columns}
-      rows={data}
-      count={count}
-      page={page}
-      onRowClicked={onRowClicked}
-      onPageChange={onPageChange}
+      columns={employeesColumnDefs}
+      rows={data?.data ?? []}
+      count={data?.total}
+      page={data?.page}
+      isLoading={isLoading}
+      onRowClicked={({ id }) => navigate(`/employees/${id}`)}
+      onPageChange={(page) => onFiltersChange("page", page)}
     />
   );
 };

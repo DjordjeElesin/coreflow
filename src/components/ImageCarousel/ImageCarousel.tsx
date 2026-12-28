@@ -6,13 +6,13 @@ import { Loading } from "@/components/Loading";
 import { ImageNavigation } from "./ImageNavigation";
 import { Indicators } from "./Indicators";
 import { CarouselActions } from "./CarouselActions";
-import type { TImage } from "@/types";
 import CloseIcon from "@mui/icons-material/Close";
 
 const SWIPE_THRESHOLD = 50;
 
 type TImageCarouselProps = {
-  images: TImage[];
+  images: string[];
+  alt?: string;
   height?: number | string;
   width?: number | string;
   extraActions?: (activeIndex: number) => React.ReactNode;
@@ -22,6 +22,7 @@ type TImageCarouselProps = {
 
 export const ImageCarousel = ({
   images,
+  alt = "",
   height = 350,
   width = "100%",
   objectFit = "cover",
@@ -82,8 +83,8 @@ export const ImageCarousel = ({
         <Box
           component="img"
           loading="lazy"
-          src={images[activeIndex].src}
-          alt=""
+          src={images[activeIndex]}
+          alt={alt}
           sx={{
             width: "100%",
             height: "100%",
@@ -137,11 +138,11 @@ export const ImageCarousel = ({
         >
           <CloseIcon />
         </IconButton>
-        <Loading isLoading={!isZoomImageLoaded} screenFit="inline" />
+        <Loading isLoading={!isZoomImageLoaded} variant="inline" />
         <Box
           component="img"
-          src={images[activeIndex].src}
-          alt=""
+          src={images[activeIndex]}
+          alt={alt}
           onLoad={() => setIsZoomImageLoaded(true)}
           sx={{
             maxWidth: "100%",

@@ -19,7 +19,7 @@ export const ErrorBoundary = () => (
         p: 4,
         border: "1px solid",
         borderColor: "divider",
-        borderRadius: 2,
+        borderRadius: 1,
         maxWidth: 400,
       }}
     >

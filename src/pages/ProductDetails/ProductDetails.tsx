@@ -1,4 +1,4 @@
-import { useGetProductByIdQuery } from "@/api/endpoints/inventoryEndpoints/inventoryEndpoints";
+import { useGetProductByIdQuery } from "@/api/endpoints/products/productsEndpoints";
 import { Loading } from "@/components/Loading";
 import { DetailsPageContainer } from "@/layouts/DetailsPageContainer";
 import { useParams } from "react-router-dom";
@@ -10,7 +10,7 @@ export const ProductDetails = () => {
 
   return (
     <DetailsPageContainer
-      backToText="Back To Inventory"
+      backToText="Back to products"
       contentSx={{
         flexDirection: "column",
         gap: 2,

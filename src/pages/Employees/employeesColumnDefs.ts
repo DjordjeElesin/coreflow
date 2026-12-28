@@ -1,34 +1,34 @@
 import { defaultCellRenderer } from "@/components/TableList/cellRenderers/defaultCellRenderer";
-import { chipCellRenderer } from "@/components/TableList/cellRenderers/chipCellRenderer";
 import { thumbnailCellRenderer } from "@/components/TableList/cellRenderers/thumbnailCellRenderer";
 import type { TColumn } from "@/components/TableList/TableList";
-import type { TUser } from "@/types/types";
+import type { TEmployee } from "@/types";
 
-export const employeesColumnDefs: TColumn<TUser>[] = [
+export const employeesColumnDefs: TColumn<TEmployee>[] = [
   {
-    id: "image",
+    id: "profileImage",
     label: "",
+    width: 52,
     cellRenderer: thumbnailCellRenderer,
   },
   {
-    id: "firstName",
+    id: "name",
     label: "Name",
     valueGetter: (row) => `${row.firstName} ${row.lastName}`,
     cellRenderer: defaultCellRenderer,
   },
   {
-    id: "company.department",
-    label: "Department",
-    cellRenderer: chipCellRenderer,
-  },
-  {
-    id: "company.title",
-    label: "Title",
+    id: "email",
+    label: "Email",
     cellRenderer: defaultCellRenderer,
   },
   {
-    id: "email",
-    label: "Email",
+    id: "department.name",
+    label: "Department",
+    cellRenderer: defaultCellRenderer,
+  },
+  {
+    id: "position.name",
+    label: "Position",
     cellRenderer: defaultCellRenderer,
   },
   {

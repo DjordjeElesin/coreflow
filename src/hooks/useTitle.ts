@@ -6,9 +6,8 @@ export const getTitle = (pathname: string) => {
   const paths = pathname.split("/").filter(Boolean);
 
   if (paths[0] === "employees" && paths[1]) return `Employee Details`;
-  if (paths[0] === "inventory" && paths[1]) return `Product Details`;
-  if (paths[0] === "procurement" && paths[1]) return `Order Details`;
-  if (paths[0] === "procurement") return `Orders`;
+  if (paths[0] === "products" && paths[1]) return `Product Details`;
+  if (paths[0] === "orders" && paths[1]) return `Order Details`;
   return startCase(paths[0]);
 };
 

@@ -1,4 +1,4 @@
-import type { TUser } from "@/types/types";
+import type { TUser } from "@/types";
 import { getUserFullName } from "@/utils/getUserFullName/getUserFullName";
 import { Avatar, Box, Typography, type SxProps } from "@mui/material";
 
@@ -12,7 +12,7 @@ type TAvatarProps = {
 export const UserAvatar = ({
   user,
   size = 30,
-  showName = true,
+  showName = false,
   sx,
 }: TAvatarProps) => {
   return (
@@ -22,7 +22,7 @@ export const UserAvatar = ({
         alignItems: "center",
         justifyContent: "start",
         width: "100%",
-        borderRadius: 2,
+        borderRadius: 1,
         padding: 1,
         ...sx,
 
@@ -41,10 +41,10 @@ export const UserAvatar = ({
           borderColor: "divider",
         }}
         alt={getUserFullName(user)}
-        src={user.image ?? "/broken-image.jpg"}
+        src={user.profileImage ?? "/broken-image.jpg"}
       />
       {showName && (
-        <Typography variant="subtitle1" ml={1}>
+        <Typography variant="body2" ml={1} noWrap>
           {getUserFullName(user)}
         </Typography>
       )}

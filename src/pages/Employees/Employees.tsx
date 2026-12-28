@@ -1,52 +1,17 @@
-import { Box } from "@mui/material";
+import { PagePanel } from "@/styles";
 import { EmployeesTable } from "./EmployeesTable";
-import { useEmployees } from "./useEmployees";
-import { PAGE_SIZE } from "@/components/TableList/TableList";
-import { SearchAndFilterShell } from "@/components/SearchAndFilterShell";
+import { EmployeesFilters, useEmployeesFilters } from "./EmployeesFilters";
 
 export const Employees = () => {
-  const {
-    users,
-    department,
-    departmentOptions,
-    isLoading,
-    columns,
-    page,
-    onPageChange,
-    onRowClicked,
-    onSearch,
-    search,
-    onResetFilters,
-    onFilterChange,
-  } = useEmployees();
-
-  const paginatedData =
-    users?.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE) ?? [];
-
+  const { filters, onFiltersChange, onResetFilters } = useEmployeesFilters();
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: "15px" }}>
-      <SearchAndFilterShell
-        name="employees"
-        total={users?.length ?? 0}
-        onSearch={onSearch}
-        searchValue={search}
+    <PagePanel>
+      <EmployeesFilters
+        filters={filters}
+        onFiltersChange={onFiltersChange}
         onResetFilters={onResetFilters}
-        dropdownSelectOptions={{
-          label: "Department",
-          value: department,
-          options: departmentOptions,
-          onDropdownChange: onFilterChange,
-        }}
       />
-      <EmployeesTable
-        data={paginatedData}
-        isLoading={isLoading}
-        columns={columns}
-        page={page}
-        count={users?.length ?? 0}
-        onRowClicked={onRowClicked}
-        onPageChange={onPageChange}
-      />
-    </Box>
+      <EmployeesTable filters={filters} onFiltersChange={onFiltersChange} />
+    </PagePanel>
   );
 };

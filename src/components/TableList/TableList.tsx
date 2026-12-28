@@ -1,6 +1,5 @@
 import {
   Box,
-  Paper,
   Table,
   TableBody,
   TableCell,
@@ -11,6 +10,7 @@ import {
 } from "@mui/material";
 import { get } from "lodash";
 import { NoRowsOverlay } from "./NoRowsOverlay";
+import { TableSkeleton } from "../Skeletons";
 
 export type TColumn<T> = {
   id: string;
@@ -27,11 +27,9 @@ type TTableListProps<T> = {
   height?: string;
   count?: number;
   page?: number;
+  isLoading?: boolean;
   onRowClicked?: (row: T) => void;
-  onPageChange?: (
-    event: React.MouseEvent<HTMLButtonElement> | null,
-    page: number,
-  ) => void;
+  onPageChange?: (page: number) => void;
 };
 
 export const PAGE_SIZE = 20;
@@ -43,6 +41,7 @@ export const TableList = <T extends { id: string | number }>({
   height = "auto",
   count,
   page,
+  isLoading = false,
   onRowClicked,
   onPageChange,
 }: TTableListProps<T>) => {
@@ -50,23 +49,45 @@ export const TableList = <T extends { id: string | number }>({
     count && page != null && typeof onPageChange === "function";
 
   return (
-    <Paper>
-      <TableContainer component={Box} sx={{ width, height }}>
-        <Table aria-label="table">
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        flex: 1,
+        minHeight: 0,
+        overflow: "hidden",
+      }}
+    >
+      <TableContainer
+        component={Box}
+        sx={{
+          flex: 1,
+          minHeight: 0,
+          overflow: "auto",
+          width,
+          maxHeight: height,
+        }}
+      >
+        <Table aria-label="table" stickyHeader>
           <TableHead>
             <TableRow>
-              {columns.map(({ id, label }) => (
-                <TableCell key={id}>{label}</TableCell>
+              {columns.map(({ id, label, width }) => (
+                <TableCell key={id} width={width}>
+                  {label}
+                </TableCell>
               ))}
             </TableRow>
           </TableHead>
           <TableBody>
-            {rows.length ? (
+            {isLoading ? (
+              <TableSkeleton columnsCount={columns.length} />
+            ) : rows.length ? (
               rows.map((row) => (
                 <TableRow
                   key={row.id}
                   onClick={() => onRowClicked?.(row)}
                   hover
+                  sx={{ cursor: onRowClicked ? "pointer" : "default" }}
                 >
                   {columns.map((col) => {
                     const value = col.valueGetter
@@ -95,10 +116,11 @@ export const TableList = <T extends { id: string | number }>({
           rowsPerPageOptions={[20]}
           rowsPerPage={PAGE_SIZE}
           page={page}
-          onPageChange={onPageChange}
+          onPageChange={(_e, page) => onPageChange(page)}
           component="div"
+          sx={{ flexShrink: 0 }}
         />
       ) : null}
-    </Paper>
+    </Box>
   );
 };

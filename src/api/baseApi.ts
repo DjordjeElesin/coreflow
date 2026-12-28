@@ -1,5 +1,4 @@
-import { logout, setRefreshToken, setToken } from "@/store/auth/authReducer";
-import type { RootState } from "@/store/store";
+import { logout } from "@/store/auth/authReducer";
 import {
   createApi,
   fetchBaseQuery,
@@ -9,6 +8,7 @@ import {
 } from "@reduxjs/toolkit/query/react";
 
 const API_URLS = {
+  base: import.meta.env.VITE_COREFLOW_BE,
   dummyjson: import.meta.env.VITE_DUMMYJSON_URL,
   jsonplaceholder: import.meta.env.VITE_JSONPLACEHOLDER_URL,
   frankfurter: import.meta.env.VITE_FRANKFURTER_URL,
@@ -24,19 +24,11 @@ const customBaseQuery: BaseQueryFn<
   unknown,
   FetchBaseQueryError
 > = (args, api, extraOptions) => {
-  const target: ApiTarget = args.target ?? "dummyjson";
+  const target: ApiTarget = args.target ?? "base";
   const baseUrl = API_URLS[target];
   return fetchBaseQuery({
     baseUrl,
-
-    prepareHeaders: (headers, { getState }) => {
-      const token =
-        (getState() as RootState).auth.token ?? localStorage.getItem("token");
-      if (token && target === "dummyjson") {
-        headers.set("Authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
+    credentials: "include",
   })(args, api, extraOptions);
 };
 
@@ -46,29 +38,14 @@ const customBaseQueryWithReauth: BaseQueryFn<
   FetchBaseQueryError
 > = async (args, api, extraOptions) => {
   let result = await customBaseQuery(args, api, extraOptions);
-  if (result.error && result.error.status === 401) {
-    const refreshToken = (api.getState() as RootState).auth.refreshToken;
-    const refreshResult = await customBaseQuery(
-      {
-        url: "/auth/refresh",
-        method: "POST",
-        body: { refreshToken, expiresInMins: 2900 },
-      },
+  if (result.error?.status === 401) {
+    const refresh = await customBaseQuery(
+      { url: "/auth/refresh", method: "POST" },
       api,
       extraOptions,
     );
-
-    const refreshData = refreshResult.data as {
-      accessToken: string;
-      refreshToken: string;
-    };
-
-    if (refreshData) {
-      api.dispatch(setToken(refreshData.accessToken));
-      api.dispatch(setRefreshToken(refreshData.refreshToken));
-
-      result = await customBaseQuery(args, api, extraOptions);
-    } else api.dispatch(logout());
+    if (refresh.data) result = await customBaseQuery(args, api, extraOptions);
+    else api.dispatch(logout());
   }
   return result;
 };
@@ -76,6 +53,14 @@ const customBaseQueryWithReauth: BaseQueryFn<
 export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: customBaseQueryWithReauth,
-  tagTypes: ["Auth", "Customer", "Dashboard", "Employee", "Product"],
+  tagTypes: [
+    "Auth",
+    "Customer",
+    "Dashboard",
+    "Employees",
+    "EmployeeDetails",
+    "Products",
+    "ProductDetails",
+  ],
   endpoints: () => ({}),
 });

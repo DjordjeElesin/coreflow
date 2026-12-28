@@ -2,12 +2,10 @@ import BusinessIcon from "@mui/icons-material/Business";
 import EmailIcon from "@mui/icons-material/Email";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import PhoneIcon from "@mui/icons-material/Phone";
-import WorkIcon from "@mui/icons-material/Work";
 import { Box, Chip, Paper, Typography } from "@mui/material";
 import { UserAvatar } from "@/components/UserAvatar";
-import { SLATE } from "@/styles/colors";
 import { getUserFullName } from "@/utils/getUserFullName";
-import { useGetEmployeeByIdQuery } from "@/api/endpoints/employeesEndpoints";
+import { useGetEmployeeByIdQuery } from "@/api/endpoints/employees";
 import { useParams } from "react-router-dom";
 
 const InfoRow = ({
@@ -34,7 +32,7 @@ export const EmployeeProfileCard = () => {
 
   if (!employee) return null;
 
-  const { company, email, phone, address } = employee;
+  const { department, position, email, phone, address } = employee;
 
   return (
     <Paper
@@ -59,12 +57,12 @@ export const EmployeeProfileCard = () => {
       <Box sx={{ textAlign: "center" }}>
         <Typography variant="h5">{getUserFullName(employee)}</Typography>
         <Chip
-          label={company.title}
+          label={position.name}
           size="small"
           sx={{
             mt: 1,
-            backgroundColor: `${SLATE[700]}`,
-            color: "primary.light",
+            backgroundColor: "divider",
+            color: "primary.main",
             fontWeight: 500,
           }}
         />
@@ -81,7 +79,7 @@ export const EmployeeProfileCard = () => {
       >
         <InfoRow
           icon={<BusinessIcon fontSize="small" />}
-          label={company.department}
+          label={department.name}
           caption="Department"
         />
         <InfoRow
@@ -91,18 +89,13 @@ export const EmployeeProfileCard = () => {
         />
         <InfoRow
           icon={<PhoneIcon fontSize="small" />}
-          label={phone}
+          label={phone ?? "-"}
           caption="Phone"
         />
         <InfoRow
           icon={<LocationOnIcon fontSize="small" />}
-          label={`${address.address}, ${address.city}`}
+          label={address ? `${address.street}, ${address.city}` : "-"}
           caption="Location"
-        />
-        <InfoRow
-          icon={<WorkIcon fontSize="small" />}
-          label={company.name}
-          caption="Company"
         />
       </Box>
     </Paper>

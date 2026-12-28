@@ -1,7 +1,7 @@
 import { Box, Button, Typography } from "@mui/material";
 import QrCode from "@mui/icons-material/QrCode";
 import { useState } from "react";
-import { AppDialog } from "../AppDialog";
+import { ModalBase } from "../ModalBase";
 import { flexColumn } from "@/styles/mixins";
 
 type TQRCodeWithButtonProps = {
@@ -40,7 +40,7 @@ export const QRCodeWithButton = ({ qrCode, sku }: TQRCodeWithButtonProps) => {
         View QR Code
       </Button>
 
-      <AppDialog
+      <ModalBase
         open={isOpen}
         onClose={() => setIsOpen(false)}
         title={<QRCodeTitle sku={sku} />}
@@ -61,7 +61,7 @@ export const QRCodeWithButton = ({ qrCode, sku }: TQRCodeWithButtonProps) => {
             Close
           </Button>
         </Box>
-      </AppDialog>
+      </ModalBase>
     </>
   );
 };

@@ -1,9 +1,4 @@
-import { Typography } from "@mui/material";
+import { formatCurrency } from "@/utils/formatCurrency";
 
-export const priceCellRenderer = (value: string) => {
-  const price = new Intl.NumberFormat("de-DE", {
-    style: "currency",
-    currency: "EUR",
-  }).format(Number(value));
-  return <Typography variant="h6">{price}</Typography>;
-};
+export const priceCellRenderer = (value: string) =>
+  formatCurrency(Number(value));

@@ -7,9 +7,9 @@ export const displayToast = (
 ) => {
   toast[type](message, {
     style: {
-      background: theme.palette.background.paper,
-      color: theme.palette.text.primary,
-      border: `2px solid ${theme.palette.divider}`,
+      background: theme.vars.palette.background.paper,
+      color: theme.vars.palette.text.primary,
+      border: `1px solid ${theme.vars.palette.divider}`,
     },
   });
 };
